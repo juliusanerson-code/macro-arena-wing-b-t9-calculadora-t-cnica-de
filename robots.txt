@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://macro-arena-wing-b-t9-calculadora-t-cnica-de.pages.dev/sitemap.xml
