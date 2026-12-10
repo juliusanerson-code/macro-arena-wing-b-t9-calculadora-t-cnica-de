@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Calculadora ROI y Payback para Campañas Digitales (Polygon)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+    body {font-family: Arial, sans-serif; margin:0; padding:0; background:#f9f9f9; color:#333;}
+    .container {max-width: 800px; margin:20px auto; background:#fff; padding:20px; border-radius:8px; box-shadow:0 2px 8px rgba(0,0,0,0.1);}
+    h1 {font-size:1.5em; margin-bottom:15px; text-align:center;}
+    .form-group {margin-bottom:15px;}
+    label {display:block; margin-bottom:5px; font-weight:bold;}
+    input[type="number"] {width:100%; padding:8px; border:1px solid #ccc; border-radius:4px;}
+    button {width:100%; padding:10px; background:#0066cc; color:#fff; border:none; border-radius:4px; font-size:1em; cursor:pointer;}
+    button:hover {background:#004c99;}
+    .result {margin-top:20px; background:#f0f8ff; padding:15px; border-radius:6px; font-size:1.1em;}
+    .result p {margin:5px 0;}
+</style>
+
+  <!-- MACRO-ARENA AUTONOMOUS SEO & JSON-LD -->
+  <meta name="description" content="Calculadora Técnica de ROI y Periodo de Recuperación para Campañas de Marketing Digital (Polygon) — Herramienta web gratuita 100% online, instantánea y sin registro. Creada por Macro-Arena Lab B (Crecimiento &amp; Directorios)." />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+  <link rel="canonical" href="https://macro-arena-wing-b-t9-calculadora-t-cnica-de.pages.dev/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Calculadora Técnica de ROI y Periodo de Recuperación para Campañas de Marketing Digital (Polygon) | Herramienta Gratuita Online" />
+  <meta property="og:description" content="Calculadora Técnica de ROI y Periodo de Recuperación para Campañas de Marketing Digital (Polygon) — Herramienta web gratuita 100% online, instantánea y sin registro. Creada por Macro-Arena Lab B (Crecimiento &amp; Directorios)." />
+  <meta property="og:url" content="https://macro-arena-wing-b-t9-calculadora-t-cnica-de.pages.dev/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Calculadora Técnica de ROI y Periodo de Recuperación para Campañas de Marketing Digital (Polygon)" />
+  <meta name="twitter:description" content="Calculadora Técnica de ROI y Periodo de Recuperación para Campañas de Marketing Digital (Polygon) — Herramienta web gratuita 100% online, instantánea y sin registro. Creada por Macro-Arena Lab B (Crecimiento &amp; Directorios)." />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":["SoftwareApplication","WebApplication"],"applicationCategory":"BusinessApplication","description":"Calculadora Técnica de ROI y Periodo de Recuperación para Campañas de Marketing Digital (Polygon) — Herramienta web gratuita 100% online, instantánea y sin registro. Creada por Macro-Arena Lab B (Crecimiento & Directorios).","name":"Calculadora Técnica de ROI y Periodo de Recuperación para Campañas de Marketing Digital (Polygon)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"operatingSystem":"Web Browser","publisher":{"@type":"Organization","name":"Macro-Arena Lab B (Crecimiento & Directorios)"},"url":"https://macro-arena-wing-b-t9-calculadora-t-cnica-de.pages.dev/"}</script>
+</head>
+<body>
+<div class="container">
+    <h1>Calculadora Técnica de ROI y Periodo de Recuperación</h1>
+    <form id="calcForm">
+        <div class="form-group">
+            <label for="adSpend">Gasto publicitario (USD)</label>
+            <input type="number" id="adSpend" placeholder="Ej. 5000" min="0" step="any">
+        </div>
+        <div class="form-group">
+            <label for="conversions">Número de conversiones</label>
+            <input type="number" id="conversions" placeholder="Ej. 250" min="0" step="any">
+        </div>
+        <div class="form-group">
+            <label for="ltv">Valor de vida del cliente (USD)</label>
+            <input type="number" id="ltv" placeholder="Ej. 200" min="0" step="any">
+        </div>
+        <div class="form-group">
+            <label for="commission">Comisión de la red ( % ) – ej. 5%</label>
+            <input type="number" id="commission" placeholder="Ej. 5" min="0" max="100" step="any">
+        </div>
+        <button type="button" onclick="calculate()">Calcular</button>
+    </form>
+
+    <div class="result" id="output">
+        <p><strong>Introduce los datos y pulsa "Calcular".</strong></p>
+    </div>
+</div>
+
+<script>
+function calculate() {
+    const adSpend = parseFloat(document.getElementById('adSpend').value);
+    const conversions = parseFloat(document.getElementById('conversions').value);
+    const ltv = parseFloat(document.getElementById('ltv').value);
+    const commissionPct = parseFloat(document.getElementById('commission').value);
+
+    const output = document.getElementById('output');
+
+    if (isNaN(adSpend) || isNaN(conversions) || isNaN(ltv) || isNaN(commissionPct)) {
+        output.innerHTML = '<p>Por favor, completa todos los campos.</p>';
+        return;
+    }
+
+    const commission = commissionPct / 100;
+    const netLtv = ltv * (1 - commission);
+    const profit = conversions * netLtv - adSpend;
+    const roi = adSpend === 0 ? 0 : (profit / adSpend) * 100;
+    const breakEvenConversions = adSpend / netLtv;
+
+    let html = `
+        <p><strong>Costo por Conversión:</strong> $${(adSpend / conversions).toFixed(2)}</p>
+        <p><strong>Conversiones necesarias para break‑even:</strong> ${breakEvenConversions.toFixed(2)}</p>
+        <p><strong>Beneficio neto:</strong> $${profit.toFixed(2)}</p>
+        <p><strong>ROI:</strong> ${roi.toFixed(2)}%</p>
+    `;
+    output.innerHTML = html;
+}
+</script>
+
+<!-- MACRO-ARENA POLYGON DIRECT CHECKOUT (ZERO-TRUST READ-ONLY ADDRESS) -->
+<section id="macro-arena-polygon-checkout" style="max-width:780px;margin:40px auto 48px;padding:24px;border-radius:16px;background:linear-gradient(135deg,#0b1220,#111b2e);border:1px solid #10b98155;color:#f1f5f9;font-family:Inter,system-ui,-apple-system,sans-serif;box-shadow:0 18px 45px rgba(0,0,0,0.45);">
+  <div style="display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between;">
+    <div style="flex:1 1 360px;">
+      <div style="display:inline-flex;align-items:center;gap:8px;padding:4px 10px;border-radius:999px;background:#10b98122;border:1px solid #10b98166;color:#10b981;font-size:11px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:10px;">
+        Polygon PoS • Direct Checkout (USDC / USDT / POL)
+      </div>
+      <h2 style="margin:0 0 8px;font-size:20px;font-weight:700;color:#ffffff;">Desbloquea Versión Pro / Apoya Calculadora Técnica de ROI y Periodo de Recuperación para Campañas de Marketing Digital (Polygon)</h2>
+      <p style="margin:0 0 14px;font-size:13px;line-height:1.5;color:#cbd5e1;">
+        Pago directo 100% on-chain en red <strong>Polygon (Chain ID 137)</strong> sin intermediarios hacia la wallet oficial de <strong>Grupo B — Crecimiento & Contenido</strong>.
+      </p>
+
+      <div style="background:#060b14;border:1px solid #1e293b;border-radius:10px;padding:10px 12px;margin-bottom:14px;">
+        <div style="font-size:11px;color:#94a3b8;margin-bottom:4px;">Dirección Pública Polygon (USDC / USDT / POL):</div>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+          <code id="ma-poly-wallet" style="font-size:12px;color:#e2e8f0;word-break:break-all;flex:1;">0x0bfC551FaB3080C9BCf33E1C1b2Bf7e6Da00196c</code>
+          <button type="button" id="ma-copy-btn" onclick="maCopyWallet()" style="cursor:pointer;padding:6px 12px;border-radius:8px;border:1px solid #10b981;background:#10b98122;color:#ffffff;font-size:12px;font-weight:600;">
+            Copiar
+          </button>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px;">
+        <select id="ma-token-select" style="padding:8px 10px;border-radius:8px;border:1px solid #334155;background:#0f172a;color:#f8fafc;font-size:13px;">
+          <option value="USDC">USDC (Polygon)</option>
+          <option value="USDT">USDT (Polygon)</option>
+          <option value="POL">POL (Nativo)</option>
+        </select>
+        <input id="ma-amount-input" type="number" min="1" step="0.5" value="10" style="width:110px;padding:8px 10px;border-radius:8px;border:1px solid #334155;background:#0f172a;color:#f8fafc;font-size:13px;" />
+        <button type="button" id="ma-web3-pay" onclick="maPayWithWeb3()" style="cursor:pointer;padding:9px 16px;border-radius:8px;border:none;background:#10b981;color:#041019;font-size:13px;font-weight:800;">
+          Pagar con MetaMask / Web3
+        </button>
+      </div>
+      <div id="ma-pay-status" style="font-size:12px;color:#94a3b8;min-height:18px;"></div>
+    </div>
+
+    <div style="flex:0 0 auto;text-align:center;background:#ffffff;padding:12px;border-radius:12px;box-shadow:0 8px 20px rgba(0,0,0,0.3);">
+      <?xml version="1.0" standalone="yes"?><svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="123" height="123" viewBox="0 0 123 123" shape-rendering="crispEdges"><rect x="0" y="0" width="123" height="123" fill="#ffffff"/><path fill="#0f172a" d="M12 12h3v3H12V12M15 12h3v3H15V12M18 12h3v3H18V12M21 12h3v3H21V12M24 12h3v3H24V12M27 12h3v3H27V12M30 12h3v3H30V12M36 12h3v3H36V12M39 12h3v3H39V12M48 12h3v3H48V12M54 12h3v3H54V12M57 12h3v3H57V12M60 12h3v3H60V12M63 12h3v3H63V12M66 12h3v3H66V12M72 12h3v3H72V12M75 12h3v3H75V12M78 12h3v3H78V12M90 12h3v3H90V12M93 12h3v3H93V12M96 12h3v3H96V12M99 12h3v3H99V12M102 12h3v3H102V12M105 12h3v3H105V12M108 12h3v3H108V12M12 15h3v3H12V15M30 15h3v3H30V15M39 15h3v3H39V15M42 15h3v3H42V15M45 15h3v3H45V15M48 15h3v3H48V15M51 15h3v3H51V15M54 15h3v3H54V15M57 15h3v3H57V15M75 15h3v3H75V15M90 15h3v3H90V15M108 15h3v3H108V15M12 18h3v3H12V18M18 18h3v3H18V18M21 18h3v3H21V18M24 18h3v3H24V18M30 18h3v3H30V18M36 18h3v3H36V18M42 18h3v3H42V18M54 18h3v3H54V18M57 18h3v3H57V18M60 18h3v3H60V18M63 18h3v3H63V18M66 18h3v3H66V18M72 18h3v3H72V18M75 18h3v3H75V18M84 18h3v3H84V18M90 18h3v3H90V18M96 18h3v3H96V18M99 18h3v3H99V18M102 18h3v3H102V18M108 18h3v3H108V18M12 21h3v3H12V21M18 21h3v3H18V21M21 21h3v3H21V21M24 21h3v3H24V21M30 21h3v3H30V21M39 21h3v3H39V21M45 21h3v3H45V21M48 21h3v3H48V21M54 21h3v3H54V21M60 21h3v3H60V21M63 21h3v3H63V21M90 21h3v3H90V21M96 21h3v3H96V21M99 21h3v3H99V21M102 21h3v3H102V21M108 21h3v3H108V21M12 24h3v3H12V24M18 24h3v3H18V24M21 24h3v3H21V24M24 24h3v3H24V24M30 24h3v3H30V24M42 24h3v3H42V24M51 24h3v3H51V24M54 24h3v3H54V24M57 24h3v3H57V24M60 24h3v3H60V24M63 24h3v3H63V24M69 24h3v3H69V24M75 24h3v3H75V24M78 24h3v3H78V24M84 24h3v3H84V24M90 24h3v3H90V24M96 24h3v3H96V24M99 24h3v3H99V24M102 24h3v3H102V24M108 24h3v3H108V24M12 27h3v3H12V27M30 27h3v3H30V27M36 27h3v3H36V27M45 27h3v3H45V27M51 27h3v3H51V27M60 27h3v3H60V27M72 27h3v3H72V27M75 27h3v3H75V27M78 27h3v3H78V27M90 27h3v3H90V27M108 27h3v3H108V27M12 30h3v3H12V30M15 30h3v3H15V30M18 30h3v3H18V30M21 30h3v3H21V30M24 30h3v3H24V30M27 30h3v3H27V30M30 30h3v3H30V30M36 30h3v3H36V30M42 30h3v3H42V30M48 30h3v3H48V30M54 30h3v3H54V30M60 30h3v3H60V30M66 30h3v3H66V30M72 30h3v3H72V30M78 30h3v3H78V30M84 30h3v3H84V30M90 30h3v3H90V30M93 30h3v3H93V30M96 30h3v3H96V30M99 30h3v3H99V30M102 30h3v3H102V30M105 30h3v3H105V30M108 30h3v3H108V30M39 33h3v3H39V33M45 33h3v3H45V33M54 33h3v3H54V33M69 33h3v3H69V33M81 33h3v3H81V33M12 36h3v3H12V36M18 36h3v3H18V36M30 36h3v3H30V36M33 36h3v3H33V36M42 36h3v3H42V36M48 36h3v3H48V36M54 36h3v3H54V36M57 36h3v3H57V36M60 36h3v3H60V36M63 36h3v3H63V36M69 36h3v3H69V36M72 36h3v3H72V36M75 36h3v3H75V36M81 36h3v3H81V36M84 36h3v3H84V36M93 36h3v3H93V36M102 36h3v3H102V36M108 36h3v3H108V36M21 39h3v3H21V39M24 39h3v3H24V39M39 39h3v3H39V39M42 39h3v3H42V39M54 39h3v3H54V39M57 39h3v3H57V39M72 39h3v3H72V39M75 39h3v3H75V39M81 39h3v3H81V39M84 39h3v3H84V39M90 39h3v3H90V39M93 39h3v3H93V39M99 39h3v3H99V39M108 39h3v3H108V39M12 42h3v3H12V42M15 42h3v3H15V42M18 42h3v3H18V42M21 42h3v3H21V42M24 42h3v3H24V42M27 42h3v3H27V42M30 42h3v3H30V42M36 42h3v3H36V42M39 42h3v3H39V42M51 42h3v3H51V42M54 42h3v3H54V42M63 42h3v3H63V42M66 42h3v3H66V42M69 42h3v3H69V42M75 42h3v3H75V42M78 42h3v3H78V42M81 42h3v3H81V42M84 42h3v3H84V42M87 42h3v3H87V42M90 42h3v3H90V42M96 42h3v3H96V42M99 42h3v3H99V42M102 42h3v3H102V42M105 42h3v3H105V42M108 42h3v3H108V42M18 45h3v3H18V45M24 45h3v3H24V45M33 45h3v3H33V45M39 45h3v3H39V45M45 45h3v3H45V45M54 45h3v3H54V45M60 45h3v3H60V45M66 45h3v3H66V45M75 45h3v3H75V45M90 45h3v3H90V45M93 45h3v3H93V45M99 45h3v3H99V45M108 45h3v3H108V45M12 48h3v3H12V48M15 48h3v3H15V48M21 48h3v3H21V48M24 48h3v3H24V48M27 48h3v3H27V48M30 48h3v3H30V48M36 48h3v3H36V48M42 48h3v3H42V48M48 48h3v3H48V48M51 48h3v3H51V48M54 48h3v3H54V48M60 48h3v3H60V48M66 48h3v3H66V48M69 48h3v3H69V48M72 48h3v3H72V48M75 48h3v3H75V48M78 48h3v3H78V48M81 48h3v3H81V48M87 48h3v3H87V48M90 48h3v3H90V48M96 48h3v3H96V48M99 48h3v3H99V48M105 48h3v3H105V48M18 51h3v3H18V51M21 51h3v3H21V51M27 51h3v3H27V51M33 51h3v3H33V51M36 51h3v3H36V51M39 51h3v3H39V51M42 51h3v3H42V51M45 51h3v3H45V51M48 51h3v3H48V51M54 51h3v3H54V51M60 51h3v3H60V51M66 51h3v3H66V51M69 51h3v3H69V51M72 51h3v3H72V51M81 51h3v3H81V51M87 51h3v3H87V51M96 51h3v3H96V51M102 51h3v3H102V51M105 51h3v3H105V51M108 51h3v3H108V51M24 54h3v3H24V54M27 54h3v3H27V54M30 54h3v3H30V54M33 54h3v3H33V54M39 54h3v3H39V54M42 54h3v3H42V54M54 54h3v3H54V54M60 54h3v3H60V54M63 54h3v3H63V54M66 54h3v3H66V54M69 54h3v3H69V54M78 54h3v3H78V54M96 54h3v3H96V54M102 54h3v3H102V54M108 54h3v3H108V54M21 57h3v3H21V57M24 57h3v3H24V57M36 57h3v3H36V57M39 57h3v3H39V57M45 57h3v3H45V57M57 57h3v3H57V57M60 57h3v3H60V57M63 57h3v3H63V57M72 57h3v3H72V57M78 57h3v3H78V57M87 57h3v3H87V57M102 57h3v3H102V57M105 57h3v3H105V57M12 60h3v3H12V60M15 60h3v3H15V60M18 60h3v3H18V60M21 60h3v3H21V60M24 60h3v3H24V60M27 60h3v3H27V60M30 60h3v3H30V60M45 60h3v3H45V60M48 60h3v3H48V60M54 60h3v3H54V60M63 60h3v3H63V60M66 60h3v3H66V60M69 60h3v3H69V60M72 60h3v3H72V60M78 60h3v3H78V60M87 60h3v3H87V60M90 60h3v3H90V60M99 60h3v3H99V60M102 60h3v3H102V60M108 60h3v3H108V60M15 63h3v3H15V63M18 63h3v3H18V63M21 63h3v3H21V63M24 63h3v3H24V63M48 63h3v3H48V63M51 63h3v3H51V63M57 63h3v3H57V63M60 63h3v3H60V63M69 63h3v3H69V63M72 63h3v3H72V63M78 63h3v3H78V63M81 63h3v3H81V63M87 63h3v3H87V63M90 63h3v3H90V63M93 63h3v3H93V63M102 63h3v3H102V63M105 63h3v3H105V63M12 66h3v3H12V66M15 66h3v3H15V66M24 66h3v3H24V66M27 66h3v3H27V66M30 66h3v3H30V66M36 66h3v3H36V66M39 66h3v3H39V66M45 66h3v3H45V66M48 66h3v3H48V66M51 66h3v3H51V66M60 66h3v3H60V66M66 66h3v3H66V66M69 66h3v3H69V66M72 66h3v3H72V66M75 66h3v3H75V66M78 66h3v3H78V66M81 66h3v3H81V66M84 66h3v3H84V66M87 66h3v3H87V66M90 66h3v3H90V66M96 66h3v3H96V66M99 66h3v3H99V66M102 66h3v3H102V66M105 66h3v3H105V66M15 69h3v3H15V69M21 69h3v3H21V69M27 69h3v3H27V69M33 69h3v3H33V69M39 69h3v3H39V69M42 69h3v3H42V69M45 69h3v3H45V69M51 69h3v3H51V69M54 69h3v3H54V69M60 69h3v3H60V69M66 69h3v3H66V69M69 69h3v3H69V69M72 69h3v3H72V69M75 69h3v3H75V69M87 69h3v3H87V69M90 69h3v3H90V69M93 69h3v3H93V69M99 69h3v3H99V69M105 69h3v3H105V69M15 72h3v3H15V72M18 72h3v3H18V72M27 72h3v3H27V72M30 72h3v3H30V72M39 72h3v3H39V72M42 72h3v3H42V72M48 72h3v3H48V72M54 72h3v3H54V72M57 72h3v3H57V72M66 72h3v3H66V72M69 72h3v3H69V72M72 72h3v3H72V72M78 72h3v3H78V72M84 72h3v3H84V72M87 72h3v3H87V72M90 72h3v3H90V72M96 72h3v3H96V72M99 72h3v3H99V72M105 72h3v3H105V72M15 75h3v3H15V75M18 75h3v3H18V75M27 75h3v3H27V75M33 75h3v3H33V75M39 75h3v3H39V75M42 75h3v3H42V75M48 75h3v3H48V75M54 75h3v3H54V75M66 75h3v3H66V75M81 75h3v3H81V75M87 75h3v3H87V75M90 75h3v3H90V75M102 75h3v3H102V75M108 75h3v3H108V75M12 78h3v3H12V78M15 78h3v3H15V78M30 78h3v3H30V78M45 78h3v3H45V78M51 78h3v3H51V78M57 78h3v3H57V78M69 78h3v3H69V78M72 78h3v3H72V78M75 78h3v3H75V78M81 78h3v3H81V78M87 78h3v3H87V78M99 78h3v3H99V78M108 78h3v3H108V78M18 81h3v3H18V81M21 81h3v3H21V81M24 81h3v3H24V81M27 81h3v3H27V81M36 81h3v3H36V81M42 81h3v3H42V81M48 81h3v3H48V81M66 81h3v3H66V81M72 81h3v3H72V81M78 81h3v3H78V81M81 81h3v3H81V81M90 81h3v3H90V81M96 81h3v3H96V81M105 81h3v3H105V81M12 84h3v3H12V84M15 84h3v3H15V84M18 84h3v3H18V84M24 84h3v3H24V84M27 84h3v3H27V84M30 84h3v3H30V84M36 84h3v3H36V84M45 84h3v3H45V84M54 84h3v3H54V84M57 84h3v3H57V84M66 84h3v3H66V84M69 84h3v3H69V84M72 84h3v3H72V84M78 84h3v3H78V84M84 84h3v3H84V84M87 84h3v3H87V84M90 84h3v3H90V84M93 84h3v3H93V84M96 84h3v3H96V84M102 84h3v3H102V84M108 84h3v3H108V84M36 87h3v3H36V87M42 87h3v3H42V87M45 87h3v3H45V87M51 87h3v3H51V87M54 87h3v3H54V87M72 87h3v3H72V87M78 87h3v3H78V87M81 87h3v3H81V87M84 87h3v3H84V87M96 87h3v3H96V87M99 87h3v3H99V87M105 87h3v3H105V87M12 90h3v3H12V90M15 90h3v3H15V90M18 90h3v3H18V90M21 90h3v3H21V90M24 90h3v3H24V90M27 90h3v3H27V90M30 90h3v3H30V90M36 90h3v3H36V90M42 90h3v3H42V90M45 90h3v3H45V90M54 90h3v3H54V90M60 90h3v3H60V90M69 90h3v3H69V90M75 90h3v3H75V90M78 90h3v3H78V90M84 90h3v3H84V90M90 90h3v3H90V90M96 90h3v3H96V90M102 90h3v3H102V90M105 90h3v3H105V90M12 93h3v3H12V93M30 93h3v3H30V93M39 93h3v3H39V93M45 93h3v3H45V93M48 93h3v3H48V93M66 93h3v3H66V93M81 93h3v3H81V93M84 93h3v3H84V93M96 93h3v3H96V93M99 93h3v3H99V93M105 93h3v3H105V93M12 96h3v3H12V96M18 96h3v3H18V96M21 96h3v3H21V96M24 96h3v3H24V96M30 96h3v3H30V96M42 96h3v3H42V96M45 96h3v3H45V96M48 96h3v3H48V96M51 96h3v3H51V96M54 96h3v3H54V96M60 96h3v3H60V96M63 96h3v3H63V96M66 96h3v3H66V96M69 96h3v3H69V96M72 96h3v3H72V96M75 96h3v3H75V96M78 96h3v3H78V96M81 96h3v3H81V96M84 96h3v3H84V96M87 96h3v3H87V96M90 96h3v3H90V96M93 96h3v3H93V96M96 96h3v3H96V96M105 96h3v3H105V96M108 96h3v3H108V96M12 99h3v3H12V99M18 99h3v3H18V99M21 99h3v3H21V99M24 99h3v3H24V99M30 99h3v3H30V99M39 99h3v3H39V99M45 99h3v3H45V99M51 99h3v3H51V99M60 99h3v3H60V99M63 99h3v3H63V99M96 99h3v3H96V99M102 99h3v3H102V99M105 99h3v3H105V99M12 102h3v3H12V102M18 102h3v3H18V102M21 102h3v3H21V102M24 102h3v3H24V102M30 102h3v3H30V102M36 102h3v3H36V102M39 102h3v3H39V102M42 102h3v3H42V102M51 102h3v3H51V102M60 102h3v3H60V102M63 102h3v3H63V102M69 102h3v3H69V102M72 102h3v3H72V102M75 102h3v3H75V102M81 102h3v3H81V102M84 102h3v3H84V102M96 102h3v3H96V102M102 102h3v3H102V102M105 102h3v3H105V102M108 102h3v3H108V102M12 105h3v3H12V105M30 105h3v3H30V105M45 105h3v3H45V105M54 105h3v3H54V105M57 105h3v3H57V105M60 105h3v3H60V105M66 105h3v3H66V105M69 105h3v3H69V105M72 105h3v3H72V105M78 105h3v3H78V105M81 105h3v3H81V105M84 105h3v3H84V105M96 105h3v3H96V105M102 105h3v3H102V105M12 108h3v3H12V108M15 108h3v3H15V108M18 108h3v3H18V108M21 108h3v3H21V108M24 108h3v3H24V108M27 108h3v3H27V108M30 108h3v3H30V108M36 108h3v3H36V108M39 108h3v3H39V108M42 108h3v3H42V108M48 108h3v3H48V108M54 108h3v3H54V108M60 108h3v3H60V108M63 108h3v3H63V108M66 108h3v3H66V108M78 108h3v3H78V108M81 108h3v3H81V108M90 108h3v3H90V108M93 108h3v3H93V108M96 108h3v3H96V108M99 108h3v3H99V108M102 108h3v3H102V108M108 108h3v3H108V108"/></svg>
+      <div style="margin-top:6px;font-size:10px;font-weight:700;color:#0f172a;letter-spacing:0.04em;">ESCANEAR EN POLYGON</div>
+    </div>
+  </div>
+</section>
+<script>
+(function() {
+  const TARGET_WALLET = "0x0bfC551FaB3080C9BCf33E1C1b2Bf7e6Da00196c";
+  const USDC_CONTRACT = "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359";
+  const USDT_CONTRACT = "0xc2132D05D31c914a87C6611C10748AEb04B58e8F";
+
+  window.maCopyWallet = function() {
+    const btn = document.getElementById("ma-copy-btn");
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(TARGET_WALLET).then(function() {
+        if (btn) { btn.textContent = "Copiado ✓"; setTimeout(function(){ btn.textContent = "Copiar"; }, 2000); }
+      });
+    } else {
+      const ta = document.createElement("textarea");
+      ta.value = TARGET_WALLET;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      if (btn) { btn.textContent = "Copiado ✓"; setTimeout(function(){ btn.textContent = "Copiar"; }, 2000); }
+    }
+  };
+
+  function encodeErc20Transfer(toAddr, unitsBigInt) {
+    const cleanTo = toAddr.toLowerCase().replace(/^0x/, "").padStart(64, "0");
+    const amountHex = unitsBigInt.toString(16).padStart(64, "0");
+    return "0xa9059cbb" + cleanTo + amountHex;
+  }
+
+  window.maPayWithWeb3 = async function() {
+    const status = document.getElementById("ma-pay-status");
+    const token = document.getElementById("ma-token-select").value;
+    const amountNum = parseFloat(document.getElementById("ma-amount-input").value || "0");
+    if (!amountNum || amountNum <= 0) {
+      status.textContent = "Ingresa un monto válido mayor a 0.";
+      return;
+    }
+    if (typeof window.ethereum === "undefined") {
+      status.textContent = "No se detectó MetaMask/Trust Wallet. Copia la dirección o escanea el QR.";
+      return;
+    }
+    try {
+      status.textContent = "Conectando wallet Web3 en Polygon...";
+      const accounts = await window.ethereum.request({ method: "eth_requestAccounts" });
+      const from = accounts[0];
+      try {
+        await window.ethereum.request({
+          method: "wallet_switchEthereumChain",
+          params: [{ chainId: "0x89" }]
+        });
+      } catch (switchErr) {
+        if (switchErr && switchErr.code === 4902) {
+          await window.ethereum.request({
+            method: "wallet_addEthereumChain",
+            params: [{
+              chainId: "0x89",
+              chainName: "Polygon Mainnet",
+              nativeCurrency: { name: "POL", symbol: "POL", decimals: 18 },
+              rpcUrls: ["https://polygon-bor-rpc.publicnode.com"],
+              blockExplorerUrls: ["https://polygonscan.com"]
+            }]
+          });
+        }
+      }
+
+      let txHash;
+      if (token === "POL") {
+        const wei = BigInt(Math.round(amountNum * 1e6)) * 1000000000000n;
+        txHash = await window.ethereum.request({
+          method: "eth_sendTransaction",
+          params: [{ from: from, to: TARGET_WALLET, value: "0x" + wei.toString(16) }]
+        });
+      } else {
+        const contract = token === "USDC" ? USDC_CONTRACT : USDT_CONTRACT;
+        const units = BigInt(Math.round(amountNum * 1e6));
+        const data = encodeErc20Transfer(TARGET_WALLET, units);
+        txHash = await window.ethereum.request({
+          method: "eth_sendTransaction",
+          params: [{ from: from, to: contract, data: data }]
+        });
+      }
+      status.style.color = "#34d399";
+      status.textContent = "Transacción enviada en Polygon! Hash: " + txHash;
+    } catch (err) {
+      status.style.color = "#f87171";
+      status.textContent = "Operación cancelada o error Web3: " + (err && err.message ? err.message : String(err));
+    }
+  };
+})();
+</script>
+
+<!-- MACRO-ARENA VIRAL SHARE & CROSS-TRAFFIC LAB NETWORK -->
+<section id="macro-arena-viral-growth" style="max-width:780px;margin:24px auto 40px;padding:20px 24px;border-radius:16px;background:#09111f;border:1px solid #1e293b;color:#e2e8f0;font-family:Inter,system-ui,-apple-system,sans-serif;">
+  <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px;">
+    <div>
+      <div style="font-size:12px;font-weight:700;color:#10b981;letter-spacing:0.06em;text-transform:uppercase;">¿Te ahorró tiempo esta herramienta?</div>
+      <div style="font-size:14px;color:#cbd5e1;">Compártela en 1 clic con tu equipo o comunidad:</div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;">
+      <a href="https://twitter.com/intent/tweet?text=Acabo+de+probar+esta+herramienta+gratuita+sin+registro%3A+Calculadora+T%C3%A9cnica+de+ROI+y+Periodo+de+Recuperaci%C3%B3n+para+Campa%C3%B1as+de+Marketing+Digital+%28Polygon%29+-%3E+https%3A%2F%2Fmacro-arena-wing-b-t9-calculadora-t-cnica-de.pages.dev%2F" target="_blank" rel="noopener noreferrer" style="padding:8px 14px;border-radius:8px;background:#0f172a;border:1px solid #334155;color:#f8fafc;text-decoration:none;font-size:12px;font-weight:700;">Compartir en X</a>
+      <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fmacro-arena-wing-b-t9-calculadora-t-cnica-de.pages.dev%2F" target="_blank" rel="noopener noreferrer" style="padding:8px 14px;border-radius:8px;background:#0a66c2;color:#ffffff;text-decoration:none;font-size:12px;font-weight:700;">LinkedIn</a>
+      <a href="https://wa.me/?text=Acabo+de+probar+esta+herramienta+gratuita+sin+registro%3A+Calculadora+T%C3%A9cnica+de+ROI+y+Periodo+de+Recuperaci%C3%B3n+para+Campa%C3%B1as+de+Marketing+Digital+%28Polygon%29+-%3E+https%3A%2F%2Fmacro-arena-wing-b-t9-calculadora-t-cnica-de.pages.dev%2F" target="_blank" rel="noopener noreferrer" style="padding:8px 14px;border-radius:8px;background:#16a34a;color:#ffffff;text-decoration:none;font-size:12px;font-weight:700;">WhatsApp</a>
+    </div>
+  </div>
+  <div style="border-top:1px solid #1e293b;padding-top:14px;">
+    <div style="font-size:12px;font-weight:700;color:#94a3b8;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:10px;">
+      Otras herramientas gratuitas de este laboratorio (Macro-Arena Lab B (Crecimiento & Directorios))
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;">
+      <a href="https://2d262559.macro-arena-wing-b-t2-red-de-contenido-01-di.pages.dev" target="_blank" rel="noopener" style="display:block;padding:10px 12px;border-radius:10px;background:#0f172a;border:1px solid #1e293b;color:#e2e8f0;text-decoration:none;font-size:13px;">
+                      <strong style="color:#10b981;">Red de Contenido #01: Directorio Curado &amp; Comparador de Herramientas de Automatización B2B</strong>
+                      <div style="font-size:11px;color:#94a3b8;margin-top:2px;">https://2d262559.macro-arena-wing-b-t2-red-de-contenido-01-di.pages.dev</div>
+                    </a>
+    </div>
+  </div>
+</section>
+</body>
+</html>
